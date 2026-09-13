@@ -20,7 +20,9 @@
     "css-minimizer-webpack-plugin": "^8.0.0",
     "html-loader": "^5.1.0",
     "html-webpack-plugin": "^5.5.0",
-    "rtlcss-loader": "^1.0.3",
+    "postcss-loader": "^8.2.1",
+    "postcss-rtlcss": "^6.0.0",
+    "rtlcss": "^4.3.0",
     "sass": "^1.60.0",
     "sass-loader": "^17.0.1",
     "webpack": "^5.75.0",
@@ -31,6 +33,7 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.2.0",
+    "browserslist": "^4.28.9",
     "mini-css-extract-plugin": "^2.7.6"
   }
 }

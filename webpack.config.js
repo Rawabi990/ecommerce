@@ -2,6 +2,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const path = require('path');
+const postcssRTL = require('postcss-rtlcss');
 
 module.exports = {
   mode: 'development',
@@ -46,19 +47,29 @@ module.exports = {
           "css-loader",
         "sass-loader"],
       },
-      {
-        test: /.custom\.scss$/i,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader,
-            options: {
-              esModule: false,
-            },
+     {
+      test: /.custom\.scss$/i,
+      use: [
+        {
+          loader: MiniCssExtractPlugin.loader,
+          options: {
+            esModule: false,
           },
-          'rtlcss-loader',
-          'sass-loader'
-        ]
-      },
+        },
+        'css-loader',
+        {
+          loader: 'postcss-loader',
+          options: {
+            postcssOptions: {
+              plugins: [
+                postcssRTL()
+              ]
+            }
+          }
+        },
+        'sass-loader'
+      ]
+    },
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
         type: 'asset/resource',
